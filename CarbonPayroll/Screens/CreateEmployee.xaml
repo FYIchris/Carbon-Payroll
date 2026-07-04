@@ -1,0 +1,104 @@
+﻿<UserControl x:Class="CPR.View.Screens.CreateEmployee"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:CPR.View.Screens"
+             xmlns:components="clr-namespace:CPR.View.Components"
+             xmlns:vms="clr-namespace:CPR.ViewModel.VMs;assembly=CPR.ViewModel"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800"
+             d:DataContext="{d:DesignInstance Type=vms:CreateEmployeeVm}">
+
+    <UserControl.Resources>
+        <Style x:Key="NewEmployeeField" TargetType="TextBlock">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+        </Style>
+    </UserControl.Resources>
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Column="0" Grid.Row="0" 
+                   Style="{StaticResource NewEmployeeField}" 
+                   FontSize="14" FontWeight="Bold"
+                   Margin="0,5"
+                   Text="New employee for " />
+        <TextBlock Grid.Column="1" Grid.Row="0" 
+                   Style="{StaticResource NewEmployeeField}"  
+                   FontSize="14" FontWeight="Bold"
+                   Margin="0,5"
+                   HorizontalAlignment="Left"
+                   Text="{Binding OrganisationName}" />
+        
+        <!--Column labels-->
+        <TextBlock Grid.Column="0" Grid.Row="1" Style="{StaticResource NewEmployeeField}" Text="Name" />
+        <TextBlock Grid.Column="0" Grid.Row="2" Style="{StaticResource NewEmployeeField}" Text="Id" />
+        <TextBlock Grid.Column="0" Grid.Row="3" Style="{StaticResource NewEmployeeField}" Text="Start date" />
+        <TextBlock Grid.Column="0" Grid.Row="4" Style="{StaticResource NewEmployeeField}" Text="End date" />
+        <TextBlock Grid.Column="0" Grid.Row="5" Style="{StaticResource NewEmployeeField}" Text="Salary (£, per annum)" />
+        <TextBlock Grid.Column="0" Grid.Row="6" Style="{StaticResource NewEmployeeField}" Text="Pension - employee contrib. (%)" />
+        <TextBlock Grid.Column="0" Grid.Row="7" Style="{StaticResource NewEmployeeField}" Text="Pension - employer contrib. (%)" />
+        <TextBlock Grid.Column="0" Grid.Row="8" Style="{StaticResource NewEmployeeField}" Text="Student loan (y/n)" />
+        
+        <!--Column data (entry fields)-->
+        <TextBox Grid.Column="1" Grid.Row="1" Text="{Binding Name,
+                                                     UpdateSourceTrigger=LostFocus}" />
+        <TextBox Grid.Column="1" Grid.Row="2" Text="{Binding Id,
+                                                     UpdateSourceTrigger=LostFocus}" />
+
+        <components:MonthYearPicker Grid.Column="1" Grid.Row="3"
+                                    SelectedMonth="{Binding SelectedMonthStart}"
+                                    SelectedYear="{Binding SelectedYearStart}"/>
+
+        <components:MonthYearPicker Grid.Column="1" Grid.Row="4"
+                                    SelectedMonth="{Binding SelectedMonthEnd}"
+                                    SelectedYear="{Binding SelectedYearEnd}"/>
+        
+        <TextBox Grid.Column="1" Grid.Row="5" Text="{Binding Salary,
+                                UpdateSourceTrigger=LostFocus}" />
+        <TextBox Grid.Column="1" Grid.Row="6" Text="{Binding PensionRateEe,
+                                UpdateSourceTrigger=LostFocus}" />
+        <TextBox Grid.Column="1" Grid.Row="7" Text="{Binding PensionRateEr,
+                                UpdateSourceTrigger=LostFocus}" />
+        <CheckBox Grid.Column="1" Grid.Row="8"
+                  VerticalAlignment="Center"
+                  Padding="5"
+                  IsChecked="{Binding HasStudentLoan,
+                                UpdateSourceTrigger=LostFocus}"/>
+        
+        <!--Error messages-->
+        <TextBlock Grid.Column="2" Grid.Row="1" Text="{Binding NameError}"/>
+        <TextBlock Grid.Column="2" Grid.Row="2" Text="{Binding IdError}"/>
+        <TextBlock Grid.Column="2" Grid.Row="5" Text="{Binding SalaryError}"/>
+        <TextBlock Grid.Column="2" Grid.Row="6" Text="{Binding PensionRateEeError}"/>
+        <TextBlock Grid.Column="2" Grid.Row="7" Text="{Binding PensionRateErError}"/>
+
+        <components:BackButton Grid.Column="0" Grid.Row="9" 
+                               Margin="5"/>
+        <Button Grid.Column="2" Grid.Row="9" Content="OK"
+                Margin="5"
+                Command="{Binding OkCommand}"
+                IsEnabled="{Binding ValidDetails}"/>
+
+    </Grid>
+</UserControl>

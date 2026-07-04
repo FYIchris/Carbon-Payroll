@@ -1,0 +1,198 @@
+﻿<UserControl x:Class="CPR.View.Components.Payslip"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:CPR.View.Components"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+
+    <UserControl.Resources>
+        <Style x:Key="PayslipText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Margin" Value="3,1"/>
+        </Style>
+    </UserControl.Resources>
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition Height="10"/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition Height="10"/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="4"
+                   HorizontalAlignment="Center"
+                   FontSize="16" FontWeight="Bold"
+                   Text="{Binding OrganisationName}"/>
+
+        <!--Employee name-->
+        <TextBlock Grid.Column="0" Grid.Row="1"
+                   Style="{StaticResource PayslipText}"
+                   Text="Employee"/>
+        <TextBlock Grid.Column="0" Grid.Row="2"
+                   Style="{StaticResource PayslipText}" 
+                   FontWeight="Bold"
+                   Text="{Binding EmployeeName}"/>
+
+        <!--Tax code-->
+        <TextBlock Grid.Column="2" Grid.Row="1"
+                   Style="{StaticResource PayslipText}"
+                   Text="Tax Code"/>
+        <TextBlock Grid.Column="2" Grid.Row="2"
+                   Style="{StaticResource PayslipText}"
+                   FontWeight="Bold"
+                   Text="1257L"/>
+
+        <!--Employee #-->
+        <TextBlock Grid.Column="0" Grid.Row="4"
+                   Style="{StaticResource PayslipText}"
+                   Text="Employee Number"/>
+        <TextBlock Grid.Column="0" Grid.Row="5"
+                   Style="{StaticResource PayslipText}"
+                   FontWeight="Bold"
+                   Text="{Binding EmployeeId}"/>
+
+        <!--Date-->
+        <TextBlock Grid.Column="2" Grid.Row="4"
+                   Style="{StaticResource PayslipText}"
+                   Text="Payment Date"/>
+        <TextBlock Grid.Column="2" Grid.Row="5"
+                   Style="{StaticResource PayslipText}"
+                   FontWeight="Bold"
+                   Text="{Binding PayDate,
+                                  Converter={StaticResource CprDateToString}}"/>
+        
+        <!--Payments/Dedns-->        
+        <!--Borders-->
+        <Border Grid.Column="0" Grid.Row="7"
+                Grid.ColumnSpan="4" Grid.RowSpan="7"
+                BorderThickness="2" BorderBrush="Black"/>
+        
+        <Border Grid.Column="0" Grid.Row="7"
+                Grid.ColumnSpan="2" Grid.RowSpan="6"
+                BorderThickness="1" BorderBrush="Black"/>
+
+        <Border Grid.Column="0" Grid.Row="8"
+                Grid.ColumnSpan="4" Grid.RowSpan="4"
+                BorderThickness="1" BorderBrush="Black"/>
+
+        <Border Grid.Column="2" Grid.Row="7"
+                Grid.ColumnSpan="2" Grid.RowSpan="6"
+                BorderThickness="1" BorderBrush="Black"/>
+
+        <!--Payments-->
+        <TextBlock Grid.Column="0" Grid.Row="7"
+                   Style="{StaticResource PayslipText}"
+                   FontWeight="Bold"
+                   Text="Payments"/>
+        <TextBlock Grid.Column="1" Grid.Row="7"
+                   Style="{StaticResource PayslipText}"
+                   Text="Amount (£)"/>
+        
+        <TextBlock Grid.Column="0" Grid.Row="8"
+                   Style="{StaticResource PayslipText}"
+                   Text="Gross pay"/>
+        <TextBlock Grid.Column="1" Grid.Row="8"
+                   Style="{StaticResource PayslipText}"
+                   Text="{Binding GrossPay}"/>
+
+        <TextBlock Grid.Column="0" Grid.Row="9"
+                   Style="{StaticResource PayslipText}"
+                   Text="Employer NI"/>
+        <TextBlock Grid.Column="1" Grid.Row="9"
+                   Style="{StaticResource PayslipText}"
+                   Text="{Binding ErNi}"/>
+
+        <TextBlock Grid.Column="0" Grid.Row="10"
+                   Style="{StaticResource PayslipText}"
+                   Text="Employer pension contrib."/>
+        <TextBlock Grid.Column="1" Grid.Row="10"
+                   Style="{StaticResource PayslipText}"
+                   Text="{Binding ErPension}"/>
+
+        <TextBlock Grid.Column="0" Grid.Row="12"
+                   Style="{StaticResource PayslipText}" 
+                   FontWeight="Bold"
+                   Text="Total"/>
+        <TextBlock Grid.Column="1" Grid.Row="12"
+                   Style="{StaticResource PayslipText}"
+                   FontWeight="Bold"
+                   Text="{Binding GrossPay}"/>
+
+        <!--Deductions-->
+        <TextBlock Grid.Column="2" Grid.Row="7"
+                   Style="{StaticResource PayslipText}" 
+                   FontWeight="Bold"
+                   Text="Deductions"/>
+        <TextBlock Grid.Column="3" Grid.Row="7"
+                   Style="{StaticResource PayslipText}"
+                   Text="Amount (£)"/>
+
+        <TextBlock Grid.Column="2" Grid.Row="8"
+                   Style="{StaticResource PayslipText}"
+                   Text="Income Tax"/>
+        <TextBlock Grid.Column="3" Grid.Row="8"
+                   Style="{StaticResource PayslipText}"
+                   Text="{Binding TaxPaid}"/>
+
+        <TextBlock Grid.Column="2" Grid.Row="9"
+                   Style="{StaticResource PayslipText}"
+                   Text="Employee NI"/>
+        <TextBlock Grid.Column="3" Grid.Row="9"
+                   Style="{StaticResource PayslipText}"
+                   Text="{Binding EeNi}"/>
+
+        <TextBlock Grid.Column="2" Grid.Row="10"
+                   Style="{StaticResource PayslipText}"
+                   Text="Employee pension contrib."/>
+        <TextBlock Grid.Column="3" Grid.Row="10"
+                   Style="{StaticResource PayslipText}"
+                   Text="{Binding EePension}"/>
+
+        <TextBlock Grid.Column="2" Grid.Row="11"
+                   Style="{StaticResource PayslipText}"
+                   Text="Student Loan"/>
+        <TextBlock Grid.Column="3" Grid.Row="11"
+                   Style="{StaticResource PayslipText}"
+                   Text="{Binding StudentLoan}"/>
+
+        <TextBlock Grid.Column="2" Grid.Row="12"
+                   Style="{StaticResource PayslipText}"
+                   FontWeight="Bold"
+                   Text="Total"/>
+        <TextBlock Grid.Column="3" Grid.Row="12"
+                   Style="{StaticResource PayslipText}"
+                   FontWeight="Bold"
+                   Text="{Binding TotalDedn}"/>
+
+        <!--Net pay-->
+        <TextBlock Grid.Column="0" Grid.Row="13"
+                   Style="{StaticResource PayslipText}"
+                   FontWeight="Bold"
+                   Text="Net Pay"/>
+        <TextBlock Grid.Column="3" Grid.Row="13"
+                   Style="{StaticResource PayslipText}"
+                   FontWeight="Bold"
+                   Text="{Binding NetPay}"/>
+
+
+    </Grid>
+</UserControl>

@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/View/">
+    <Project Path="CarbonPayroll/CPR.View.csproj" />
+  </Folder>
+  <Folder Name="/View/ViewModel/">
+    <Project Path="CPR.ViewModel/CPR.ViewModel.csproj" />
+  </Folder>
+  <Folder Name="/View/ViewModel/Model/">
+    <Project Path="CPR.Model/CPR.Model.csproj" />
+  </Folder>
+</Solution>
